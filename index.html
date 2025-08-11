@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Randomized Email Sender</title>
+  <style>
+    :root {
+      --bg: #0b1420;
+      --card: #111c2b;
+      --muted: #8aa0b6;
+      --text: #e8f0f7;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #152338 0%, var(--bg) 55%),
+                  radial-gradient(800px 500px at 110% 10%, #0e1a2a 0%, var(--bg) 40%);
+      color: var(--text);
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 760px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+    }
+    h1 { font-size: clamp(20px, 3vw, 28px); margin: 0 0 8px; }
+    p.sub { color: var(--muted); margin: 0 0 20px; }
+    label { display:block; font-weight: 600; margin: 12px 0 6px; }
+    input[type="text"]{
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: #0f1a29; color: var(--text); outline: none;
+    }
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .btns { display:flex; gap:10px; flex-wrap: wrap; margin-top: 16px; }
+    button {
+      appearance: none; border: none; cursor: pointer; border-radius: 12px; padding: 12px 16px; font-weight: 700;
+    }
+    .send { background: var(--accent); color: #062d22; }
+    .rand { background: #213148; color: var(--text); border: 1px solid rgba(255,255,255,0.12); }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .preview { margin-top: 20px; background: #0f1a29; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; }
+    .preview h3 { margin: 0 0 8px; font-size: 16px; }
+    .preview pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; max-height: 260px; overflow:auto; }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Send a Policy-Focused Email</h1>
+      <p class="sub">Enters your name, then click <strong>Send Email</strong>. A random subject & body will be chosen and a mail client will open addressed to the Supreme Court.</p>
+
+      <div class="row">
+        <div>
+          <label for="name">Your Name</label>
+          <input id="name" type="text" placeholder="e.g., Robin Singh" />
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="rand" id="btnPreview" type="button">Randomize Preview</button>
+        <button class="send" id="btnSend" type="button">Send Email</button>
+      </div>
+      <div class="note">If your mail app doesn’t open, copy from the preview below and paste into your email client.</div>
+
+      <div class="preview" id="preview" hidden>
+        <h3>Subject Preview</h3>
+        <pre id="subjPrev"></pre>
+        <h3>Body Preview</h3>
+        <pre id="bodyPrev"></pre>
+        <div class="btns" style="margin-top:12px">
+          <button class="rand" id="copySubject" type="button">Copy Subject</button>
+          <button class="rand" id="copyBody" type="button">Copy Body</button>
+        </div>
+        <div class="small">Addresses: supremecourt@nic.in; cmdelhi@nic.in; cji@sci.nic.in</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Recipients
+    const RECIPIENTS = [
+      'supremecourt@nic.in',
+      'cmdelhi@nic.in',
+      'cji@sci.nic.in'
+    ];
+
+    // The 10 subjects + bodies (from your approved set)
+    const EMAILS = [
+      {
+        subject: 'Practical and Cost-Effective Alternatives to Large-Scale Street Dog Removal',
+        body: `To\nThe Hon’ble Chief Justice of India\nSupreme Court of India\nTilak Marg, New Delhi – 110001\n\nRespected Hon’ble Chief Justice,\n\nI am writing to respectfully express my concern regarding the recent ruling directing the removal and sheltering of all street dogs. While the intention to improve public safety is appreciated, experience from India and abroad shows that such an approach may be impractical and could create significant public health and logistical challenges.\n\n1. Time and Repopulation: Capturing millions of dogs across India would take years. During this time, remaining dogs will continue to reproduce, and dogs from adjoining areas will migrate into vacated spaces. For example, after large-scale removals in Kerala (2015), surrounding districts saw an immediate influx of dogs, nullifying much of the effort.\n2. Ecological Consequences: In 1994, Surat faced a plague outbreak after mass removal of street dogs and cats, which had kept rat populations in check. Similar cases occurred in Baltimore (USA), where removing cats triggered rat surges. In Delhi, the removal of dogs could also encourage more monkey incursions, creating new conflicts.\n3. Logistical and Financial Burden: Housing millions of dogs would require thousands of shelters and substantial manpower for feeding, cleaning, and veterinary care. At current municipal costs (₹150–₹200 per dog per day), the annual expense could easily exceed ₹7,000–₹10,000 crore — an unsustainable drain on public funds.\n\nA more practical and targeted approach could be to establish secure pounds specifically for aggressive or dangerous dogs, while continuing mass sterilisation and vaccination for the rest. This would address genuine safety concerns without dismantling the ecological role street dogs play in controlling rodents and other urban wildlife.\n\nThe World Health Organization and World Organisation for Animal Health endorse sterilisation–vaccination programs as the most effective, humane, and sustainable way to manage dog populations and control rabies. The Jaipur ABC program in the 1990s is a proven Indian example, reducing human rabies deaths to near zero without mass removal.\n\nI humbly request the Hon’ble Court to consider such targeted, evidence-based measures that safeguard both human health and animal welfare.\n\nYours faithfully,\n[Your Name]`
+      },
+      {
+        subject: 'Addressing Public Safety Without Mass Street Dog Removal',
+        body: `To\nThe Hon’ble Chief Justice of India\nSupreme Court of India\nTilak Marg, New Delhi – 110001\n\nRespected Hon’ble Chief Justice,\n\nThe recent ruling directing the removal and sheltering of all street dogs could unintentionally increase public health risks. Removing these animals entirely has historically led to rodent surges and disease outbreaks — such as the plague in Surat in 1994, and similar rat infestations in Baltimore after cat removals. In Delhi, the absence of dogs could also lead to a rise in monkey incursions.\n\nCapturing millions of dogs will take years, during which time remaining animals will breed and migrate from neighbouring areas. Even after removal, without long-term preventive measures, numbers will rebound.\n\nThe costs of feeding, housing, and maintaining sanitation for millions of dogs in shelters could exceed ₹7,000–₹10,000 crore annually.\n\nA more workable solution could be to create pounds for aggressive or dangerous dogs while continuing mass sterilisation and vaccination for the rest — an approach endorsed by the World Health Organization and proven in Jaipur’s ABC program, which nearly eliminated rabies without mass culling.\n\nRespectfully,\n[Your Name]`
+      },
+      {
+        subject: 'Public Health and Budget Implications of Mass Dog Removal',
+        body: `Respected Hon’ble Chief Justice,\n\nMass removal and sheltering of street dogs would place an unprecedented financial burden on the public exchequer. At current municipal estimates (₹150–₹200 per dog/day), maintaining millions of dogs in shelters could cost ₹7,000–₹10,000 crore annually — funds that could otherwise strengthen public health infrastructure.\n\nThe process would take years, during which the remaining dogs would reproduce, and new dogs would migrate from nearby areas, undermining the entire effort.\n\nPast cases — Surat in 1994, Baltimore in the USA — show that removing street animals can cause rodent explosions and disease outbreaks. In Delhi, this could also trigger an increase in monkey populations.\n\nA targeted solution would be to hold only aggressive dogs in secure pounds, while continuing sterilisation and vaccination for the rest. This would keep streets safer while preserving ecological balance and managing costs.\n\nYours faithfully,\n[Your Name]`
+      },
+      {
+        subject: 'Controlling Aggressive Dogs Through Targeted Pound Systems',
+        body: `Respected Hon’ble Chief Justice,\n\nRemoving millions of street dogs will not solve the problem long term, because:\n\n1. The time needed for capture will allow reproduction and inward migration from other areas. Kerala’s 2015 removals saw rapid replenishment from neighbouring districts.\n2. Removing all dogs will leave cities vulnerable to rat infestations and monkey intrusions, as seen in other countries and in Indian history.\n3. Shelter costs for millions of animals are likely to exceed ₹7,000 crore per year.\n\nA more practical path would be to detain only aggressive dogs in pounds and continue sterilisation–vaccination for others, as recommended by the WHO and successfully implemented in Jaipur.\n\nYours sincerely,\n[Your Name]`
+      },
+      {
+        subject: 'Proven Alternatives to Mass Removal of Street Dogs',
+        body: `Respected Hon’ble Chief Justice,\n\nIn Surat (1994), mass removal of dogs and cats led to a plague outbreak due to uncontrolled rat populations. Baltimore’s cat removals produced similar rodent surges. Such patterns suggest the recent ruling could bring similar risks to Indian cities.\n\nMoreover, mass removal will take years, during which breeding and migration will offset progress. Housing millions of dogs will require thousands of shelters, staff, and veterinary resources — costing thousands of crores annually.\n\nA targeted pound system for aggressive dogs, combined with large-scale sterilisation and vaccination, is both humane and effective. Jaipur’s ABC program is proof, having reduced rabies deaths to near zero without mass culling.\n\nYours faithfully,\n[Your Name]`
+      },
+      {
+        subject: 'Targeted Measures for Managing Aggressive Street Dogs',
+        body: `Respected Hon’ble Chief Justice,\n\nThe World Health Organization and the World Organisation for Animal Health recommend sterilisation and vaccination as the most effective long-term solution to street dog control. Large-scale removals, by contrast, have repeatedly failed to produce lasting results.\n\nMass removals are slow — taking years — during which dog populations rebound through reproduction and migration. Such removals have also historically led to rodent infestations and outbreaks of disease, as seen in Surat in 1994.\n\nA more sustainable method would be to use pounds for aggressive or dangerous dogs only, while conducting sterilisation and vaccination for the remainder. This combines public safety with ecological stability.\n\nSincerely,\n[Your Name]`
+      },
+      {
+        subject: 'Sustainable Approach to Urban Animal Management',
+        body: `Respected Hon’ble Chief Justice,\n\nUrban animal control requires both public safety and ecological balance. Mass removal of street dogs risks upsetting this balance and creating greater problems:\n\n- Rodent populations can surge without dogs and cats, leading to disease risks.\n- In Delhi, the absence of dogs may encourage more monkey incursions.\n- Shelter costs for millions of animals are prohibitive.\n\nA targeted approach — pounds for aggressive dogs, sterilisation/vaccination for the rest — is more practical and sustainable, as shown in Jaipur’s ABC program.\n\nYours sincerely,\n[Your Name]`
+      },
+      {
+        subject: 'Reducing Risks Without Disrupting Urban Ecosystems',
+        body: `Respected Hon’ble Chief Justice,\n\nStreet dogs play a role in controlling urban pests such as rats. Removing them entirely has historically caused unintended consequences — Surat’s 1994 plague and Baltimore’s rodent surges are examples.\n\nMass capture is slow and expensive. During the years it takes, dogs will breed and migrate in from other areas. Once in shelters, the cost of care will exceed thousands of crores annually.\n\nBy limiting pounds to aggressive dogs and applying sterilisation/vaccination programs to the rest, India can maintain safety without disrupting urban ecosystems.\n\nYours faithfully,\n[Your Name]`
+      },
+      {
+        subject: 'Focused Solutions for Street Dog-Related Safety Concerns',
+        body: `Respected Hon’ble Chief Justice,\n\nThe aim of safer streets can be achieved without mass removal of all street dogs. Past experience shows that:\n\n- Large-scale removals take years, during which dog populations rebound.\n- Removing dogs/cats entirely disrupts rodent control, leading to outbreaks.\n- Shelter costs are unsustainable.\n\nAn evidence-based alternative is to detain only aggressive dogs in pounds while implementing sterilisation and vaccination for the rest — a proven approach in Indian cities.\n\nYours sincerely,\n[Your Name]`
+      },
+      {
+        subject: 'Balancing Public Health and Resource Efficiency in Dog Control',
+        body: `Respected Hon’ble Chief Justice,\n\nPublic health and fiscal responsibility must go hand in hand. Mass removal and sheltering of street dogs will strain both:\n\n- Estimated ₹7,000–₹10,000 crore annually for feeding, housing, and sanitation.\n- Increased risk of rodent infestations and associated diseases.\n- No lasting reduction in numbers due to breeding and migration.\n\nTargeting only aggressive dogs for pounds, while sterilising and vaccinating others, will safeguard communities more effectively and economically.\n\nYours faithfully,\n[Your Name]`
+      }
+    ];
+
+    function pickRandom() {
+      return EMAILS[Math.floor(Math.random() * EMAILS.length)];
+    }
+
+    function personalizeBody(body, name) {
+      let out = body.replaceAll('[Your Name]', name || '[Your Name]');
+      // Remove placeholder lines if present
+      out = out.replaceAll('[Your Address]', '')
+               .replaceAll('[Your Contact Information]', '')
+               .replace(/\n\s*\n\s*\n/g, '\n\n'); // collapse extra blanks
+      return out.trim();
+    }
+
+    function updatePreview() {
+      const name = document.getElementById('name').value.trim();
+      const email = pickRandom();
+      const subj = email.subject;
+      const body = personalizeBody(email.body, name);
+      document.getElementById('subjPrev').textContent = subj;
+      document.getElementById('bodyPrev').textContent = body;
+      document.getElementById('preview').hidden = false;
+      // stash for send
+      document.getElementById('btnSend').dataset.subj = subj;
+      document.getElementById('btnSend').dataset.body = body;
+    }
+
+    function sendEmail() {
+      // Use existing preview if available; else pick fresh.
+      let subj = this.dataset.subj;
+      let body = this.dataset.body;
+      if (!subj || !body) {
+        const name = document.getElementById('name').value.trim();
+        const email = pickRandom();
+        subj = email.subject; body = personalizeBody(email.body, name);
+      }
+      const to = RECIPIENTS.join(',');
+      const href = `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+    }
+
+    document.getElementById('btnPreview').addEventListener('click', updatePreview);
+    document.getElementById('btnSend').addEventListener('click', sendEmail);
+
+    // Copy helpers
+    function copy(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = document.getElementById('preview');
+        prev.style.boxShadow = '0 0 0 2px rgba(16,185,129,0.6)';
+        setTimeout(()=> prev.style.boxShadow = '', 500);
+      }).catch(()=>{});
+    }
+    document.getElementById('copySubject').addEventListener('click', () => copy(document.getElementById('subjPrev').textContent));
+    document.getElementById('copyBody').addEventListener('click', () => copy(document.getElementById('bodyPrev').textContent));
+  </script>
+</body>
+</html>
